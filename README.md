@@ -58,7 +58,8 @@ An intelligent home security solution developed using AWS cloud services to iden
 ![Amazon S3 Bucket](/s3-bucket.png)
 
 ### 2. AWS Lambda – Serverless Processing
-![AWS Lambda Function](/lambda-function.png)
+![AWS Lambda Function](/lambda-function 1.png)
+![AWS Lambda Function](/lambda-function 2.png)
 
 ### 3. Amazon Rekognition – Face Recognition
 ![Amazon Rekognition Collection](/rekognition-collection.png)
