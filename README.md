@@ -58,19 +58,19 @@ An intelligent home security solution developed using AWS cloud services to iden
 ![Amazon S3 Bucket](/s3-bucket.png)
 
 ### 2. AWS Lambda – Serverless Processing
-![AWS Lambda Function](screenshots/lambda-function.png)
+![AWS Lambda Function](/lambda-function.png)
 
 ### 3. Amazon Rekognition – Face Recognition
-![Amazon Rekognition Collection](screenshots/rekognition-collection.png)
+![Amazon Rekognition Collection](/rekognition-collection.png)
 
 ### 4. Amazon DynamoDB – Visitor Information
-![Amazon DynamoDB Table](screenshots/dynamodb-table.png)
+![Amazon DynamoDB Table](/dynamodb-table.png)
 
 ### 5. Amazon SNS – Security Notifications
-![Amazon SNS Notification](screenshots/sns-notification.png)
+![Amazon SNS Notification](/sns-notification.png)
 
 ### 6. AWS IAM – Access Management
-![AWS IAM Role](screenshots/iam-role.png)
+![AWS IAM Role](/iam-role.png)
 
 ### 7. S3 Event Trigger – Automation
-![S3 Lambda Trigger](screenshots/s3-lambda-trigger.png)
+![S3 Lambda Trigger](/s3-lambda-trigger.png)
