@@ -49,3 +49,28 @@ An intelligent home security solution developed using AWS cloud services to iden
 - **Project:** AWS Smart Home Security System
 - **Platform:** Amazon Web Services
 - **Year:** 2025
+
+
+
+## AWS Implementation Screenshots
+
+### 1. Amazon S3 – Image Storage
+![Amazon S3 Bucket](screenshots/s3-bucket.png)
+
+### 2. AWS Lambda – Serverless Processing
+![AWS Lambda Function](screenshots/lambda-function.png)
+
+### 3. Amazon Rekognition – Face Recognition
+![Amazon Rekognition Collection](screenshots/rekognition-collection.png)
+
+### 4. Amazon DynamoDB – Visitor Information
+![Amazon DynamoDB Table](screenshots/dynamodb-table.png)
+
+### 5. Amazon SNS – Security Notifications
+![Amazon SNS Notification](screenshots/sns-notification.png)
+
+### 6. AWS IAM – Access Management
+![AWS IAM Role](screenshots/iam-role.png)
+
+### 7. S3 Event Trigger – Automation
+![S3 Lambda Trigger](screenshots/s3-lambda-trigger.png)
