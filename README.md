@@ -78,3 +78,73 @@ An intelligent home security solution developed using AWS cloud services to iden
 
 ### 7. S3 Event Trigger – Automation
 ![S3 Lambda Trigger](/s3-lambda-trigger.png)
+
+
+## Project Workflow
+
+1. A visitor image is uploaded to the Amazon S3 bucket.
+2. The S3 event notification triggers an AWS Lambda function.
+3. Lambda processes the uploaded image and invokes Amazon Rekognition.
+4. Rekognition compares the detected face against the existing face collection.
+5. The application checks the visitor information using Amazon DynamoDB.
+6. Based on the comparison result, the application identifies the visitor according to the implemented matching logic.
+7. Amazon SNS sends an alert when an unauthorized visitor is detected.
+
+## Architecture Diagram
+
+![AWS Smart Home Security Architecture](/aws-architecture.png)
+
+Key Features
+
+Automated visitor image processing.
+
+Face comparison using Amazon Rekognition.
+
+Event-driven execution with AWS Lambda.
+
+Visitor information management.
+
+Automated security notifications.
+
+Serverless cloud architecture.
+
+
+## Implementation Details
+
+### Amazon S3
+Configured an S3 bucket to store visitor images and initiate event-driven processing.
+
+### AWS Lambda
+Developed Lambda functions to coordinate image processing and integrate AWS services.
+
+### Amazon Rekognition
+Used Rekognition Face Collection functionality to compare visitor faces with previously indexed faces.
+
+### Amazon DynamoDB
+Used DynamoDB to store and retrieve visitor-related information.
+
+### Amazon SNS
+Configured notification functionality to send security alerts.
+
+### AWS IAM
+Configured appropriate permissions for communication between AWS services.
+
+## Project Outcome
+
+Successfully developed an AWS-based smart home security workflow integrating cloud storage, serverless computing, facial analysis, database management and automated notifications.
+
+The project demonstrates practical knowledge of AWS serverless architecture, event-driven processing and cloud service integration.
+
+## Future Enhancements
+
+- Add a web-based security monitoring dashboard.
+- Implement visitor activity history.
+- Improve notification customization.
+- Add additional security and monitoring features.
+
+## Author
+**Project Developer:** [Sumit Sononi]
+
+**Project Year:** 2025
+
+**Cloud Platform:** Amazon Web Services (AWS)
