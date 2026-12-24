@@ -1,0 +1,127 @@
+import boto3
+import uuid
+from datetime import datetime
+
+# AWS Services
+rekognition = boto3.client('rekognition')
+dynamodb = boto3.resource('dynamodb')
+sns = boto3.client('sns')
+
+# DynamoDB Table
+logs_table = dynamodb.Table('Violations')
+
+# Configuration
+COLLECTION_ID = 'students_collection'
+SNS_TOPIC_ARN = 'arn:aws:sns:us-east-1:456299315270:HomeAlarm'
+
+def lambda_handler(event, context):
+
+    # S3 Information
+    bucket = event['Records'][0]['s3']['bucket']['name']
+    key = event['Records'][0]['s3']['object']['key']
+
+    print(f"Processing image: {key}")
+
+    # Current Time
+    now = datetime.now()
+    current_hour = now.hour
+
+    person = "Unknown"
+    action = "ALARM"
+
+    try:
+
+        # Face Recognition
+        response = rekognition.search_faces_by_image(
+            CollectionId=COLLECTION_ID,
+            Image={
+                'S3Object': {
+                    'Bucket': bucket,
+                    'Name': key
+                }
+            },
+            MaxFaces=1,
+            FaceMatchThreshold=80
+        )
+
+        # Face Found
+        if response['FaceMatches']:
+
+            person = response['FaceMatches'][0]['Face']['ExternalImageId']
+
+            # Day Time Access
+            if 6 <= current_hour <= 20:
+                action = "ALLOW"
+
+            # Night Time Access
+            else:
+                action = "ALARM"
+
+        # Unknown Person
+        else:
+            person = "Unknown"
+            action = "ALARM"
+
+        print(f"Person: {person}")
+        print(f"Action: {action}")
+
+        # Save Log to DynamoDB
+        logs_table.put_item(
+            Item={
+                'violation_id': str(uuid.uuid4()),
+                'student_id': person,
+                'date': str(now),
+                'fine_amount': 0,
+                'reason': action
+            }
+        )
+
+        print("Log saved to DynamoDB")
+
+        # Send Alert
+        if action == "ALARM":
+
+            sns.publish(
+                TopicArn=SNS_TOPIC_ARN,
+                Subject="🚨 Smart Home Security Alert",
+                Message=f"""
+SMART HOME SECURITY ALERT
+
+Person Detected : {person}
+
+Time : {now}
+
+Action : {action}
+
+Image :
+s3://{bucket}/{key}
+
+Possible Reasons:
+- Unknown Person Detected
+- Family Member Detected During Night Hours
+
+Please check your home immediately.
+"""
+            )
+
+            print("SNS Alert Sent")
+
+        else:
+            print("Access Allowed")
+
+        return {
+            'statusCode': 200,
+            'body': {
+                'person': person,
+                'action': action
+            }
+        }
+
+    except Exception as e:
+
+        print(f"Error: {str(e)}")
+
+        return {
+            'statusCode': 500,
+            'body': str(e)
+        }
