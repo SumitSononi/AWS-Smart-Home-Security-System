@@ -55,7 +55,7 @@ An intelligent home security solution developed using AWS cloud services to iden
 ## AWS Implementation Screenshots
 
 ### 1. Amazon S3 – Image Storage
-![Amazon S3 Bucket](screenshots/s3-bucket.png)
+![Amazon S3 Bucket](/s3-bucket.png)
 
 ### 2. AWS Lambda – Serverless Processing
 ![AWS Lambda Function](screenshots/lambda-function.png)
