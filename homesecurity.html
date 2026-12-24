@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Security</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:
+      linear-gradient(rgba(0,0,0,0.75),
+      rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=1974&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      overflow:hidden;
+    }
+
+    .container{
+      width:430px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:25px;
+      padding:35px;
+      color:white;
+      text-align:center;
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+      animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .logo{
+      font-size:60px;
+      margin-bottom:10px;
+    }
+
+    h1{
+      font-size:30px;
+      margin-bottom:8px;
+      letter-spacing:1px;
+    }
+
+    .subtitle{
+      color:#ddd;
+      font-size:14px;
+      line-height:22px;
+      margin-bottom:28px;
+    }
+
+    .upload-box{
+      border:2px dashed rgba(255,255,255,0.3);
+      border-radius:18px;
+      padding:30px 20px;
+      cursor:pointer;
+      transition:0.3s;
+      background:rgba(255,255,255,0.05);
+    }
+
+    .upload-box:hover{
+      border-color:#00c3ff;
+      background:rgba(255,255,255,0.08);
+      transform:scale(1.02);
+    }
+
+    input[type="file"]{
+      display:none;
+    }
+
+    .upload-icon{
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    .upload-title{
+      font-size:16px;
+      font-weight:bold;
+      margin-bottom:5px;
+    }
+
+    .upload-desc{
+      font-size:13px;
+      color:#ccc;
+    }
+
+    button{
+      width:100%;
+      margin-top:22px;
+      padding:15px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(90deg,#00c6ff,#0072ff);
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 6px 18px rgba(0,114,255,0.5);
+    }
+
+    #status{
+      margin-top:22px;
+    }
+
+    .success{
+      background:#0f5132;
+      color:white;
+      padding:16px;
+      border-radius:14px;
+      animation:pop 0.4s ease;
+    }
+
+    .error{
+      background:#842029;
+      color:white;
+      padding:16px;
+      border-radius:14px;
+      animation:pop 0.4s ease;
+    }
+
+    .loading{
+      background:#1e3a8a;
+      color:white;
+      padding:16px;
+      border-radius:14px;
+      animation:pulse 1s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        opacity:0.7;
+      }
+      50%{
+        opacity:1;
+      }
+      100%{
+        opacity:0.7;
+      }
+    }
+
+    @keyframes pop{
+      from{
+        transform:scale(0.8);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    #preview{
+      width:100%;
+      margin-top:22px;
+      border-radius:18px;
+      display:none;
+      border:3px solid rgba(255,255,255,0.2);
+      max-height:300px;
+      object-fit:cover;
+    }
+
+    .footer{
+      margin-top:20px;
+      font-size:12px;
+      color:#bbb;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="logo">🛡️</div>
+
+    <h1>Smart Home Security</h1>
+
+    <p class="subtitle">
+      AI Face Verification System using AWS S3, AWS Lambda, Rekognition & CloudWatch
+    </p>
+
+    <label class="upload-box">
+
+      <input type="file" id="fileInput" accept="image/*">
+
+      <div class="upload-icon">📷</div>
+
+      <div class="upload-title">
+        Upload Visitor Image
+      </div>
+
+      <div class="upload-desc">
+        Click here to select image
+      </div>
+
+    </label>
+
+    <button onclick="uploadFile()">
+      Upload & Verify Identity
+    </button>
+
+    <div id="status"></div>
+
+    <img id="preview">
+
+    <div class="footer">
+      Secured by AWS Cloud Services
+    </div>
+
+  </div>
+
+  <script>
+
+    async function uploadFile() {
+
+      const fileInput = document.getElementById("fileInput");
+      const status = document.getElementById("status");
+      const preview = document.getElementById("preview");
+
+      const file = fileInput.files[0];
+
+      if (!file) {
+
+        alert("Please select image");
+
+        return;
+      }
+
+      try {
+
+        status.innerHTML = `
+          <div class="loading">
+            ⏳ Uploading & Checking Identity...
+          </div>
+        `;
+
+        // GET PRESIGNED URL
+        const response = await fetch(
+          "http://localhost:3000/get-upload-url"
+        );
+
+        const data = await response.json();
+
+        const uploadURL = data.uploadURL;
+        const fileURL = data.fileURL;
+        const fileName = data.fileName;
+
+        // UPLOAD TO S3
+        await fetch(uploadURL, {
+          method:"PUT",
+          headers:{
+            "Content-Type":file.type
+          },
+          body:file
+        });
+
+        // SHOW IMAGE
+        preview.src = fileURL;
+        preview.style.display = "block";
+
+        // VERIFY FACE
+        const verifyResponse = await fetch(
+          "http://localhost:3000/verify-person",
+          {
+            method:"POST",
+            headers:{
+              "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+              fileName:fileName
+            })
+          }
+        );
+
+        const result = await verifyResponse.json();
+
+        // SHOW RESULT
+        if(result.allowed){
+
+          status.innerHTML = `
+            <div class="success">
+              ✅ ACCESS GRANTED <br><br>
+              Authorized Person Detected
+            </div>
+          `;
+
+        }else{
+
+          status.innerHTML = `
+            <div class="error">
+              ❌ ACCESS DENIED <br><br>
+              Unknown Person Detected
+            </div>
+          `;
+
+        }
+
+      } catch(error){
+
+        console.log(error);
+
+        status.innerHTML = `
+          <div class="error">
+            ⚠️ Server Error <br><br>
+            Unable to verify person
+          </div>
+        `;
+      }
+    }
+
+  </script>
+
+</body>
+</html>
