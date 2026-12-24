@@ -1,4 +1,4 @@
-# AWS-Smart-Home-Security-System
+
 # AWS Smart Home Security System
 
 ## Project Overview
